@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "skdatalabs-quant-preview": {
+      "type": "http",
+      "url": "https://api.skdatalabs.com/mcp"
+    },
+    "skdatalabs-quant-pro-apify": {
+      "type": "http",
+      "url": "https://skdatalabs--polymarket-kalshi-hyperliquid-rugcheck-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}
