@@ -26,7 +26,16 @@ from datetime import datetime, timezone
 
 API_MARKET_BASE = "https://prod.api.market/api/v1/sk-data-labs/polymarket-kalshi-hip3-quant"
 APIFY_STANDBY_BASE = "https://skdatalabs--polymarket-kalshi-hyperliquid-rugcheck-mcp.apify.actor"
+X402_BAZAAR_BASE = "https://polymarket-intel-x402.injured187.workers.dev"
 FREEMIUM_MCP_URL = "https://api.skdatalabs.com/mcp"
+
+REST_TO_X402_PATH = {
+    "/v1/arbitrage/polymarket-kalshi": "/v1/prediction-markets/arbitrage",
+    "/v1/polymarket/orderbook-slippage": "/v1/polymarket/orderbook-edge",
+    "/v1/polymarket/alpha-movers": "/v1/polymarket/alpha-movers",
+    "/v1/arbitrage/hyperliquid-hip3": "/v1/hl/hip3-arbitrage",
+    "/v1/crypto/token-rugcheck": "/v1/crypto/token-risk",
+}
 
 REST_TO_MCP_TOOL = {
     "/v1/arbitrage/polymarket-kalshi": "preview_polymarket_kalshi_arbitrage",
@@ -67,6 +76,8 @@ class QuantApiClient:
             return "API.MARKET_PRO_REST"
         if self.apify_token:
             return "APIFY_STANDBY_REST"
+        if os.environ.get("USE_X402_AWAL", "").strip() in ("1", "true", "yes"):
+            return "COINBASE_X402_BAZAAR_USDC"
         return "ZERO_AUTH_FREEMIUM_PREVIEW"
 
     def _raw_request(self, url: str, method: str = "GET", headers: dict | None = None, body: dict | None = None) -> tuple[int, dict]:
@@ -113,6 +124,16 @@ class QuantApiClient:
                 headers={"Authorization": f"Bearer {self.apify_token}"},
             )
             return data
+
+        if os.environ.get("USE_X402_AWAL", "").strip() in ("1", "true", "yes"):
+            import subprocess as _sp
+            x402_url = f"{X402_BAZAAR_BASE}{REST_TO_X402_PATH[path]}{qs}"
+            proc = _sp.run(["npx", "--yes", "awal@latest", "x402", "pay", x402_url], capture_output=True, text=True, timeout=60)
+            out = proc.stdout.strip()
+            j_start = out.find("{")
+            if proc.returncode == 0 and j_start != -1:
+                return json.loads(out[j_start:])
+            return {"error": f"x402 awal failed ({proc.returncode}): {(proc.stderr or out)[:240]}"}
 
         # Zero-key preview fallback over Streamable-HTTP MCP (6 free calls/24h per IP)
         tool_name = REST_TO_MCP_TOOL[path]
@@ -222,6 +243,8 @@ def print_upgrade_banner(payload: dict | None = None) -> None:
     print("     https://api.market/store/sk-data-labs/polymarket-kalshi-hip3-quant")
     print("  -> Option 2 (Pay-Per-Event REST & MCP, $1.20-$3.50 / 1,000 calls):")
     print("     https://apify.com/skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp")
+    print("  -> Option 3 (Zero-Signup Base USDC via Coinbase x402 Bazaar, $0.005-$0.02/call):")
+    print("     https://polymarket-intel-x402.injured187.workers.dev/.well-known/x402.json")
     if payload and payload.get("freeQuota"):
         print(f"  -> Status: {payload['freeQuota']}")
     print("=" * 78)
