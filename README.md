@@ -58,7 +58,37 @@ For continuous `--loop` polling (every 60s–15m) or GitHub Actions cron alerts,
 | **Every 10–15 min** | `~5,000` / mo | **Pro (`$29/mo`)** | [API.market Pro Plan (`-61%` vs PAYG)](https://api.market/store/sk-data-labs/polymarket-kalshi-hip3-quant) |
 | **Every 2–3 min (25 RPS)** | `~20,000` / mo | **Business (`$79/mo`)** | [API.market Business Plan (`$3.95 / 1K` calls)](https://api.market/store/sk-data-labs/polymarket-kalshi-hip3-quant) |
 | **On-Demand / Burst Agents** | Pay-Per-Event | **Apify Standby (`$1.20–$3.50 / 1K`)** | [Apify Store (`polymarket-kalshi-hyperliquid-rugcheck-mcp`)](https://apify.com/skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp) |
-| **Headless Web3 AI Agents** | Per-Call `USDC` | **`x402` On-Chain (Zero Signup)** | [`https://api.skdatalabs.com/.well-known/x402.json`](https://api.skdatalabs.com/.well-known/x402.json) |
+| **Web3 Quants / AI Agents (Zero Signup)** | `$0.005–$0.02` `USDC` / call | **Coinbase `x402` Bazaar (Base Mainnet)** | [`polymarket-intel-x402` (`/.well-known/x402.json`)](https://polymarket-intel-x402.injured187.workers.dev/.well-known/x402.json) |
+
+> **Rule of thumb:** If you run sporadic scans or an autonomous Base wallet agent with **zero registration / zero KYC**, pay per call via **Coinbase `x402` Bazaar (`$0.005–$0.02 USDC`)**. Once your bot polls every `2–15 minutes` (`5,000–20,000` calls/month), switching to **API.market Pro (`$29/mo` = `$0.0058/call`)** or **Business (`$79/mo` = `$0.00395/call`)** cuts your unit cost by **60%–80%**.
+
+### Option C — Zero-Signup Base `USDC` via Coinbase `x402` Bazaar (No API Key Needed)
+
+All 6 quant routes are live on **Base Mainnet (`eip155:8453` gasless EIP-3009 USDC)** and indexed in **Coinbase CDP `x402` Bazaar** (ERC-8004 Agent `#1234420`):
+
+| Live `x402` Bazaar Endpoint (`https://polymarket-intel-x402.injured187.workers.dev`) | Price (Base `USDC`) | What It Returns |
+| :--- | :---: | :--- |
+| `GET /v1/prediction-markets/top-arb` | **`$0.005`** | Instant #1 highest-divergence Polymarket vs. Kalshi spread |
+| `GET /v1/prediction-markets/arbitrage?minEdgePct=1.5` | **`$0.020`** | Full 30-pair Polymarket vs. Kalshi cross-venue arbitrage scan |
+| `GET /v1/polymarket/orderbook-edge?query=bitcoin` | **`$0.010`** | Live Polymarket CLOB L2 bid/ask walls & `$500` / `$2,500` VWAP slippage |
+| `GET /v1/polymarket/alpha-movers?sortBy=momentum24h&limit=10` | **`$0.010`** | Intraday Polymarket probability shifts & whale volume spikes |
+| `GET /v1/hl/hip3-arbitrage?minSpreadBps=8` | **`$0.020`** | Hyperliquid HIP-3 cross-builder stock/pre-IPO mark & funding APR arbitrage |
+| `GET /v1/crypto/token-risk?address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&chain=base` | **`$0.015`** | Multi-engine EVM + Solana Token Honeypot & RugCheck verdict |
+
+Call immediately from CLI with Coinbase `awal` or run [`x402_bazaar_bot.mjs`](x402_bazaar_bot.mjs) using `@x402/fetch`:
+
+```bash
+# 1-liner CLI call via Coinbase awal (0 signup, pays $0.005-$0.02 Base USDC):
+npx awal@latest x402 pay "https://polymarket-intel-x402.injured187.workers.dev/v1/prediction-markets/arbitrage?minEdgePct=1.5"
+npx awal@latest x402 pay "https://polymarket-intel-x402.injured187.workers.dev/v1/hl/hip3-arbitrage"
+
+# Or run bot.py directly through Coinbase x402 Bazaar:
+USE_X402_AWAL=1 python3 bot.py --once
+
+# Or programmatic Node.js wallet bot (@x402/fetch + viem):
+npm install @x402/fetch @x402/evm viem
+EVM_PRIVATE_KEY="0x..." node x402_bazaar_bot.mjs
+```
 
 ### Configure `.env` (or Environment Variables)
 
