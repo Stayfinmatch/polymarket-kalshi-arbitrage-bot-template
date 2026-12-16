@@ -28,6 +28,7 @@ import urllib.parse as uparse
 import urllib.request as ureq
 from datetime import datetime, timezone
 
+SKDATALABS_EDGE_BASE = "https://api.skdatalabs.com"
 API_MARKET_BASE = "https://prod.api.market/api/v1/sk-data-labs/polymarket-kalshi-hip3-quant"
 APIFY_STANDBY_BASE = "https://skdatalabs--polymarket-kalshi-hyperliquid-rugcheck-mcp.apify.actor"
 POLY_GAMMA_URL = "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100&order=volume24hr&ascending=false"
