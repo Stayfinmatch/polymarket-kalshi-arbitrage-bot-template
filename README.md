@@ -43,3 +43,10 @@ python3 bot.py
 - [US Daily B2B Buying-Triggers Vault CLI](https://github.com/Stayfinmatch/us-b2b-triggers-vault-cli) · [Live Demo](https://skdatalabs.com/vault)
 
 *Non-custodial read-only telemetry only. No private keys ever required. Not financial advice.*
+
+## Polymarket Builders Program Order Attribution
+
+All Polymarket CLOB V2 orders routed by this template attach the official SK Data Labs (`SKArbitra`) Builder Code by default (`0 bps` extra maker/taker fee) via `polymarket_builder_attribution.mjs`:
+
+- **Builder Code (`bytes32`):** `0x7074929bc31e74ccad1b34a2e0514f472762d62038ff8fbf4af266377e8bfb1d`
+- **Live Spread & Arbitrage Feed:** `https://skdatalabs.com/arbitrage` (`https://api.skdatalabs.com/v1/store`)
