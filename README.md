@@ -1,49 +1,45 @@
-# Polymarket vs Kalshi L2 Arbitrage & CLOB Slippage Scanner (`v2.0.0`)
+# SKArbitra Quant Pro — Polymarket vs. Kalshi Arbitrage Bot & L2 Slippage API
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Security: Zero Private Keys](https://img.shields.io/badge/Security-Zero%20Private%20Keys%20(Read--Only)-brightgreen.svg)](bot.py)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B%20(Zero%20Deps)-blue.svg)](bot.py)
-[![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B%20ESM-green.svg)](bot.mjs)
+[![Try 3 Free Live Scans](https://img.shields.io/badge/Live_Demo-3_Free_Scans_(No_Login)-10b981?style=for-the-badge)](https://skdatalabs.com/arbitrage)
+[![Whop Starter](https://img.shields.io/badge/Whop-$29--$79%2Fmo-ff6243?style=for-the-badge)](https://whop.com/checkout/plan_KGXhx7ZXRx2pT)
+[![Product Hunt](https://img.shields.io/badge/Product_Hunt-SKArbitra_Quant_Pro-da552f?style=for-the-badge)](https://www.producthunt.com/products/skarbitra-quant-pro)
+[![Apify MCP](https://img.shields.io/badge/MCP_Server-Apify-00b8d9?style=for-the-badge)](https://apify.com/skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp)
 
-Standalone, **read-only** **Python (`bot.py`)** and **Node.js ESM (`bot.mjs`)** market microstructure scanner for **fee-adjusted Polymarket vs. Kalshi binary contract arbitrage** and **Polymarket CLOB Level-2 (`$500` / `$2,500` USDC) VWAP execution slippage** — with optional Telegram/Discord webhook alerts.
+Real-time **fee-adjusted prediction-market arbitrage spreads**, exact **$500 / $2,500 CLOB orderbook slippage**, **5m / 15m whale movers**, **Hyperliquid HIP-3 funding APR**, and **7-chain token RugCheck**.
 
-> **Security & Architecture Guarantee (`v2.0.0`):**
-> - **Zero Wallet Private Keys:** This repository is strictly a **read-only market data & orderbook scanner**. It **never** asks for, imports, or stores any wallet private key, seed phrase, or exchange trading secret.
-> - **100% Free Standalone Local Engine Out-of-the-Box:** Runs directly against public `gamma-api.polymarket.com`, `clob.polymarket.com/book`, and `api.elections.kalshi.com/trade-api/v2` with **zero API keys** and **zero `pip`/`npm` dependencies**.
+> **Zero-login live test (3 free scans, no card, no wallet):** [skdatalabs.com/arbitrage](https://skdatalabs.com/arbitrage)
 
-## Quickstart (5 Seconds — 100% Standalone Local Direct Mode)
+## What You Can Run
+
+- **Polymarket <-> Kalshi Cross-Venue Arbitrage:** strict entity + strike + expiry matching with fee-adjusted net edge and 1-click trade links.
+- **CLOB L2 Slippage ($500 / $2,500):** exact VWAP impact in bps before sizing a position.
+- **5m / 15m / 1h Whale Alpha Movers:** sudden volume spikes and turnover ratios with direct market links.
+- **Hyperliquid HIP-3 Builder Perps:** cross-builder mark spreads & annualized funding APR.
+- **7-Chain Token RugCheck:** Solana, Base, Ethereum, Arbitrum, Optimism, Polygon & BSC with DexScreener & explorer proof links.
+
+## Quick Start
 
 ```bash
 git clone https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template.git
 cd polymarket-kalshi-arbitrage-bot-template
-
-# Run offline unit tests (contract-twin matcher + CLOB L2 VWAP math):
-python3 bot.py --self-check
-
-# Run a live direct scan against Polymarket CLOB L2 + Kalshi Trade API v2 (0 API keys needed):
-python3 bot.py --once
-
-# Or filter by macro topic (e.g. Fed rate decisions, recession, CPI, Bitcoin):
-python3 bot.py --once --query fed
-
-# Or walk live Polymarket CLOB L2 orderbooks in Node.js 18+:
-node bot.mjs
+cp .env.example .env
+python3 bot.py
 ```
 
-## Why Naive Prediction-Market Arbitrage Scripts Fail in Production
+## Pricing & API Access
 
-1. **Mismatched Payout Structures & Expiry Windows:** Pairing a path-dependent barrier (*"Will BTC dip to $40,000 in December?"*) against a daily range bracket (*"BTC $39,000–$39,499.99 on Dec 18 at 5pm EST"*, `-B39250`) can lose on **both** legs. `score_contract_twin()` in `bot.py` enforces identical payout structure (`EXPIRY_BINARY` vs `RANGE_BUCKET` vs `PATH_BARRIER`), `<= 0.05%` exact strike equality, and `<= 36h` expiry timestamp alignment — and never labels cross-venue pairs risk-free (`isRiskFreeArb: False`).
-2. **Venue Fee Friction (~2.2%):** Deducts a `2.2%` cross-venue execution/settlement fee buffer (`feeAdjustedNetEdgePct`) before flagging an opportunity.
-3. **Thin CLOB Level-2 Orderbooks:** Walks every price level on `clob.polymarket.com/book` via `simulate_clob_vwap_buy()` to measure exact `$500` and `$2,500` market-buy VWAP slippage in basis points.
+| Tier | Quota | Link |
+| --- | --- | --- |
+| **Free Guest Preview** | 3 live scans / hr (no signup) | [skdatalabs.com/arbitrage](https://skdatalabs.com/arbitrage) |
+| **Whop Starter** | 5,000 calls/mo · $29/mo | [Get Starter Key](https://whop.com/checkout/plan_KGXhx7ZXRx2pT) |
+| **Whop Pro Desk** | 25,000 calls/mo · $79/mo | [Get Pro Key](https://whop.com/checkout/plan_FXVuJsRcqituq) |
+| **API.market** | Developer API billing | [API.market Store](https://api.market/store/sk-data-labs/polymarket-kalshi-hip3-quant) |
+| **x402 (AI Agents)** | Pay-per-call on Base / BSC / Solana | `https://api.skdatalabs.com` |
 
-## Optional: Hosted Edge API & MCP Mode (For High-Frequency 24/7 Cron Bots)
+## Companion Tools by SK Data Labs
 
-Local direct polling (`--mode local`) is free and unlimited. If you run high-frequency 24/7 loops on serverless runners where downloading ~15MB of raw venue JSONs per cycle hits IP rate limits — or if you also need **Hyperliquid HIP-3 cross-builder perpetual funding spreads** and **7-chain Solana/EVM token honeypot checks** — `bot.py` optionally supports hosted **SKArbitra `v1.1.5`** (`<300ms` edge cache):
+- [9-Chain USDT / USDC Preflight Guard](https://github.com/Stayfinmatch/9-chain-usdt-preflight-guard) · [Live Demo](https://skdatalabs.com/usdt-firewall)
+- [Supplier IBAN, VIES VAT & OFAC Firewall](https://github.com/Stayfinmatch/supplier-iban-vies-ofac-firewall) · [Live Demo](https://skdatalabs.com/iban-firewall)
+- [US Daily B2B Buying-Triggers Vault CLI](https://github.com/Stayfinmatch/us-b2b-triggers-vault-cli) · [Live Demo](https://skdatalabs.com/vault)
 
-- **Flat-Rate REST (`API_MARKET_KEY`):** [API.market — Polymarket vs Kalshi, HIP-3 & RugCheck API](https://api.market/store/sk-data-labs/polymarket-kalshi-hip3-quant)
-- **Pay-Per-Event MCP / REST (`APIFY_TOKEN`):** [Apify Store — `skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp`](https://apify.com/skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp)
-- **Keyless Web3 x402 Inspection (`node x402_bazaar_bot.mjs`):** Inspects `.well-known/x402.json` routes for use with Coinbase's official `awal` enclave CLI (zero private keys in `.env`).
-
-## License & Disclaimer
-
-MIT License. Quantitative market microstructure telemetry for research and alerting only; does not constitute financial or trading advice. Always verify venue settlement rules before trading.
+*Non-custodial read-only telemetry only. No private keys ever required. Not financial advice.*
