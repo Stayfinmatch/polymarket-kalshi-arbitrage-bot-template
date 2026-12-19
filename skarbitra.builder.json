@@ -8,5 +8,7 @@
     "pumpFunSafeTrade": "https://api.skdatalabs.com/v1/pumpfun/safe-trade",
     "derivedSpreadsScanner": "https://skdatalabs.com/arbitrage"
   },
-  "baseBuilderCode": "bc_if0irxhl"
+  "baseBuilderCode": "bc_if0irxhl",
+  "pumpFunReferralCode": "Skdatalabs",
+  "pumpFunReferralUrl": "https://pump.fun/u/Skdatalabs"
 }
