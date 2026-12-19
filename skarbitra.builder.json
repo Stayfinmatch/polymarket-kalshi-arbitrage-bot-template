@@ -6,6 +6,7 @@
     "polymarketBuildOrder": "https://api.skdatalabs.com/v1/polymarket/build-order",
     "crossChainSafeSwapAndBridge": "https://api.skdatalabs.com/v1/execute/safe-swap",
     "pumpFunSafeTrade": "https://api.skdatalabs.com/v1/pumpfun/safe-trade",
+    "remoteMcp45Tools": "https://api.skdatalabs.com/mcp",
     "derivedSpreadsScanner": "https://skdatalabs.com/arbitrage"
   },
   "baseBuilderCode": "bc_if0irxhl",
