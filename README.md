@@ -7,15 +7,16 @@
 
 
 <!-- SKDL_EXEC_README_START -->
-## ⚡ Zero-Key Safe Execution Router, Verified Polymarket Builder & Pump.fun Anti-Rug ($0 API Fee)
+## ⚡ Golem v6.0 — 5-Tool Non-Custodial Execution MCP (`skarbitra-mcp`) & 24/7 Polymarket Stop-Loss Daemon
 
-- **Connect 45-Tool Remote Streamable-HTTP MCP (Zero Install):** `claude mcp add --transport http skdatalabs https://api.skdatalabs.com/mcp`
-- **Multi-Chain Safe Swap & Cross-Chain Bridge (`0.20%` EVM / `0.25%` Cross-Chain & Solana vs `1.0%` Telegram Bots):**
-  `GET https://api.skdatalabs.com/v1/execute/safe-swap?originChain=base&tokenIn=ETH&tokenOut=USDC&amount=10000000000000000&user=0xYourWallet`
-- **Official Verified Polymarket Builder (`SKArbitra` · `10,000` Gasless Relayer Txs/Day + Polygon Cross-Chain Deposit):**
-  `GET https://api.skdatalabs.com/v1/polymarket/build-order?query=bitcoin&side=BUY&size=50&fundFromChain=base&user=0xYourWallet`
-- **Solana / Pump.fun `Token-2022` Anti-Rug Firewall + Unsigned Tx (`-11%` Pump.fun Platform Fee via Code `Skdatalabs` -> [https://pump.fun/u/Skdatalabs](https://pump.fun/u/Skdatalabs)):**
-  `GET https://api.skdatalabs.com/v1/pumpfun/safe-trade?mint=<SOLANA_MINT>&publicKey=<YOUR_SOL_WALLET>&amount=0.1`
+- **Install Lean 5-Tool Crypto Execution MCP (Zero B2B Bloat):** `claude mcp add skarbitra -- npx -y skarbitra-mcp`
+- **Run 24/7 Polymarket Stop-Loss & Trailing-Stop Watcher (Outside LLM — $0 Token Burn):**
+  `npx -y skarbitra-mcp --guard --wallet 0xYourPolygonWallet --trailing-stop 10 --hard-stop 15 --take-profit 30`
+- **Execute Non-Custodial Multi-Chain Swap / Polygon Bridge (`0.20%-0.25%` vs `1.0%` Bots):**
+  `npx -y skarbitra-mcp --swap --chain base --in ETH --out USDC --amount 10000000000000000 --broadcast`
+- **Safe Pump.fun `Token-2022` Anti-Rug Buy/Sell (`-11%` Fee Code `Skdatalabs` -> [https://pump.fun/u/Skdatalabs](https://pump.fun/u/Skdatalabs)):**
+  `npx -y skarbitra-mcp --pump <SOLANA_MINT> --action buy --amount 0.1 --broadcast`
+- **Full 48-Tool KYB + Compliance + Execution Hub (`SKVerity`):** `npx -y skdatalabs-b2b-mcp` | Remote: `https://api.skdatalabs.com/mcp`
 <!-- SKDL_EXEC_README_END -->
 
 Real-time **fee-adjusted prediction-market arbitrage spreads**, exact **$500 / $2,500 CLOB orderbook slippage**, **5m / 15m whale movers**, **Hyperliquid HIP-3 funding APR**, and **7-chain token RugCheck**.
