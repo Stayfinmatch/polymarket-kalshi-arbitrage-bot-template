@@ -1,0 +1,16 @@
+{
+  "name": "skarbitra-polymarket-mcp",
+  "version": "1.1.1",
+  "type": "module",
+  "description": "SKArbitra 6-tool non-custodial Polymarket CLOB V2 trader, 5m/15m momentum sniper, 24/7 stop-loss daemon & multi-chain anti-rug swap MCP server.",
+  "main": "bin/skarbitra-mcp.mjs",
+  "bin": {
+    "skarbitra-mcp": "bin/skarbitra-mcp.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "viem": "^2.21.0",
+    "@solana/web3.js": "^1.98.0",
+    "@polymarket/clob-client-v2": "^1.0.5"
+  }
+}
