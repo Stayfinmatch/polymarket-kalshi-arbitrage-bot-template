@@ -1,0 +1,12 @@
+{
+  "verifiedBuilderName": "SKArbitra",
+  "polymarketBuilderCode": "0x7074929bc31e74ccad1b34a2e0514f472762d62038ff8fbf4af266377e8bfb1d",
+  "relayerDailyAllowance": 10000,
+  "safeExecutionEndpoints": {
+    "polymarketBuildOrder": "https://api.skdatalabs.com/v1/polymarket/build-order",
+    "crossChainSafeSwapAndBridge": "https://api.skdatalabs.com/v1/execute/safe-swap",
+    "pumpFunSafeTrade": "https://api.skdatalabs.com/v1/pumpfun/safe-trade",
+    "derivedSpreadsScanner": "https://skdatalabs.com/arbitrage"
+  },
+  "baseBuilderCode": "bc_if0irxhl"
+}
