@@ -5,6 +5,19 @@
 [![Product Hunt](https://img.shields.io/badge/Product_Hunt-SKArbitra_Quant_Pro-da552f?style=for-the-badge)](https://www.producthunt.com/products/skarbitra-quant-pro)
 [![Apify MCP](https://img.shields.io/badge/MCP_Server-Apify-00b8d9?style=for-the-badge)](https://apify.com/skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp)
 
+
+<!-- SKDL_EXEC_README_START -->
+## ⚡ Zero-Key Safe Execution Router, Verified Polymarket Builder & Pump.fun Anti-Rug ($0 API Fee)
+
+- **Connect 45-Tool Remote Streamable-HTTP MCP (Zero Install):** `claude mcp add --transport http skdatalabs https://api.skdatalabs.com/mcp`
+- **Multi-Chain Safe Swap & Cross-Chain Bridge (`0.20%` EVM / `0.25%` Cross-Chain & Solana vs `1.0%` Telegram Bots):**
+  `GET https://api.skdatalabs.com/v1/execute/safe-swap?originChain=base&tokenIn=ETH&tokenOut=USDC&amount=10000000000000000&user=0xYourWallet`
+- **Official Verified Polymarket Builder (`SKArbitra` · `10,000` Gasless Relayer Txs/Day + Polygon Cross-Chain Deposit):**
+  `GET https://api.skdatalabs.com/v1/polymarket/build-order?query=bitcoin&side=BUY&size=50&fundFromChain=base&user=0xYourWallet`
+- **Solana / Pump.fun `Token-2022` Anti-Rug Firewall + Unsigned Tx (`-11%` Pump.fun Platform Fee via Code `Skdatalabs` -> [https://pump.fun/u/Skdatalabs](https://pump.fun/u/Skdatalabs)):**
+  `GET https://api.skdatalabs.com/v1/pumpfun/safe-trade?mint=<SOLANA_MINT>&publicKey=<YOUR_SOL_WALLET>&amount=0.1`
+<!-- SKDL_EXEC_README_END -->
+
 Real-time **fee-adjusted prediction-market arbitrage spreads**, exact **$500 / $2,500 CLOB orderbook slippage**, **5m / 15m whale movers**, **Hyperliquid HIP-3 funding APR**, and **7-chain token RugCheck**.
 
 > **Zero-login live test (3 free scans, no card, no wallet):** [skdatalabs.com/arbitrage](https://skdatalabs.com/arbitrage)
