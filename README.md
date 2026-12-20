@@ -1,7 +1,6 @@
 # SKArbitra Quant Pro — Polymarket vs. Kalshi Arbitrage Bot & L2 Slippage API
 
 [![Try 3 Free Live Scans](https://img.shields.io/badge/Live_Demo-3_Free_Scans_(No_Login)-10b981?style=for-the-badge)](https://skdatalabs.com/arbitrage)
-[![Whop Starter](https://img.shields.io/badge/Whop-$29--$79%2Fmo-ff6243?style=for-the-badge)](https://whop.com/checkout/plan_KGXhx7ZXRx2pT)
 [![Product Hunt](https://img.shields.io/badge/Product_Hunt-SKArbitra_Quant_Pro-da552f?style=for-the-badge)](https://www.producthunt.com/products/skarbitra-quant-pro)
 [![Apify MCP](https://img.shields.io/badge/MCP_Server-Apify-00b8d9?style=for-the-badge)](https://apify.com/skdatalabs/polymarket-kalshi-hyperliquid-rugcheck-mcp)
 
@@ -40,15 +39,19 @@ cp .env.example .env
 python3 bot.py
 ```
 
-## Pricing & API Access
+## Pricing & Non-Custodial Execution ($0.00 Free API)
 
-| Tier | Quota | Link |
-| --- | --- | --- |
-| **Free Guest Preview** | 3 live scans / hr (no signup) | [skdatalabs.com/arbitrage](https://skdatalabs.com/arbitrage) |
-| **Whop Starter** | 5,000 calls/mo · $29/mo | [Get Starter Key](https://whop.com/checkout/plan_KGXhx7ZXRx2pT) |
-| **Whop Pro Desk** | 25,000 calls/mo · $79/mo | [Get Pro Key](https://whop.com/checkout/plan_FXVuJsRcqituq) |
-| **API.market** | Developer API billing | [API.market Store](https://api.market/store/sk-data-labs/polymarket-kalshi-hip3-quant) |
-| **x402 (AI Agents)** | Pay-per-call on Base / BSC / Solana | `https://api.skdatalabs.com` |
+| Component | API / Data Fee | Execution & Attribution Model | Quick Connect |
+| :--- | :---: | :--- | :--- |
+| **Pre-Trade Signals, 5m/15m Momentum & Positions Radar** | **$0.00 Free** | Derived pre-trade signals only (100% compliant; zero raw L2 orderbook resale) | [skdatalabs.com/arbitrage](https://skdatalabs.com/arbitrage) |
+| **Local Polymarket CLOB V2 Trader, Sniper & 24/7 Stop-Loss** | **$0.00 Free** | Official Verified Polymarket Builder (`SKArbitra` · `0x7074...fb1d`); keys stay 100% local in `.env` | `npx -y skarbitra-mcp` |
+| **85-Chain Safe Swap, Polygon Bridge & Pump.fun Anti-Rug** | **$0.00 Free** | Low transparent protocol fee (`0.20%` EVM / `0.25%` Relay / `0.15%` Solana local tx vs `1.0%` TG bots) | `https://polymarket-intel-x402.injured187.workers.dev/mcp` |
+
+### Companion B2B & Compliance Suites by SK Data Labs
+- [Turnkey US B2B CSV Dataset Packs (FMCSA Freight Brokers & SEC Form D Funded Startups — $49)](https://api.skdatalabs.com/packs) · [GitHub CLI](https://github.com/Stayfinmatch/us-b2b-triggers-vault-cli)
+- [9-Chain USDT / USDC Freeze & Pending MultiSig Guard](https://github.com/Stayfinmatch/9-chain-usdt-preflight-guard) · [Live Terminal](https://skdatalabs.com/usdt-firewall)
+- [Supplier Invoice IBAN, EU VIES VAT & OFAC Firewall](https://github.com/Stayfinmatch/supplier-iban-vies-ofac-firewall) · [Live Terminal](https://skdatalabs.com/iban-firewall)
+
 
 ## Companion Tools by SK Data Labs
 
