@@ -6,6 +6,29 @@
 
 
 <!-- SKDL_EXEC_README_START -->
+
+<!-- SKARBITRA_V21_CLOB_V2_STARTER_START -->
+## New in `v2.1.0`: Polymarket CLOB V2 (`pUSD`) Multi-Outcome NegRisk & 5m/15m Dutch-Book Starter Bots
+
+Run live **fee-adjusted Multi-Outcome NegRisk dispersion** (`cost = sum(p_i + feeRate * p_i * (1 - p_i))`) and **5m/15m BTC/ETH/SOL Up/Down Dutch-book** scans out of the box (`$0.00` API fee, **zero npm/pip dependencies**, **100% zero private keys**):
+
+```bash
+# 1. Verify fee-adjusted NegRisk math & 1:1 pUSD CollateralOnramp.wrap (0x62355638) calldata offline:
+python3 polymarket_negrisk_and_updown_bot.py --self-check
+
+# 2. Scan live Polymarket Multi-Outcome NegRisk + 5m/15m Up/Down windows (Python 3.9+ or Node.js 18+):
+python3 polymarket_negrisk_and_updown_bot.py --once
+python3 polymarket_negrisk_and_updown_bot.py --once --json
+node polymarket_negrisk_and_updown_bot.mjs
+```
+
+### Canonical Polymarket CLOB V2 (`pUSD`) Contracts & Zero-Fee Official SDK Attribution
+- **`pUSD` Collateral Proxy (6 decimals):** `0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB`
+- **`CollateralOnramp` (1:1 `USDC.e -> pUSD`, `0` slippage, `wrap(address,address,uint256)`):** `0x93070a847efEf7F70739046A929D47a521F5B8ee`
+- **`CTFExchangeV2` / `NegRiskCtfExchangeV2`:** `0xE111180000d2663C0091e4f400237545B87B996B` / `0xe2222d279d744050d28e00520010520000310F59`
+- **`NegRiskCtfCollateralAdapter` (V2):** `0xadA2005600Dec949baf300f4C6120000bDB6eAab`
+- **Zero-Surcharge Official SDK Builder Code (`0 bps` extra trader fee):** `0x7074929bc31e74ccad1b34a2e0514f472762d62038ff8fbf4af266377e8bfb1d` ([Public Attribution & Router Spec](https://api.skdatalabs.com/v1/builder/attribution-spec))
+<!-- SKARBITRA_V21_CLOB_V2_STARTER_END -->
 ## ⚡ Golem v6.0 — 5-Tool Non-Custodial Execution MCP (`skarbitra-mcp`) & 24/7 Polymarket Stop-Loss Daemon
 
 - **Install Lean 5-Tool Crypto Execution MCP (Zero B2B Bloat):** `claude mcp add skarbitra -- npx -y skarbitra-mcp`
