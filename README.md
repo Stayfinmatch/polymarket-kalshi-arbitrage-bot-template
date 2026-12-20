@@ -68,6 +68,14 @@ All Polymarket CLOB V2 orders routed by this template attach the official SK Dat
 - **Builder Code (`bytes32`):** `0x7074929bc31e74ccad1b34a2e0514f472762d62038ff8fbf4af266377e8bfb1d`
 - **Live Spread & Arbitrage Feed:** `https://skdatalabs.com/arbitrage` (`https://api.skdatalabs.com/v1/store`)
 
+<!-- SKDL_GLAMA_BACKLINK_START -->
+## Try Online on Glama MCP Inspector
+
+Browse all Polymarket CLOB V2 & multi-chain DeFi tools, inspect our Grade-A quality score, and test the live server online on Glama:
+- **Glama MCP Connector**: [io.github.Stayfinmatch/skarbitra-mcp](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp)
+- **Glama MCP Server**: [Stayfinmatch/skarbitra-polymarket-mcp](https://glama.ai/mcp/servers/Stayfinmatch/skarbitra-polymarket-mcp)
+<!-- SKDL_GLAMA_BACKLINK_END -->
+
 <!-- SKDL_V72_SUPER_FUNNEL_CTA_START -->
 ## Pay with x402 v2 (`$0.05` Flat) or `$5` Agent Micro-Pack (`150` Calls)
 
@@ -76,11 +84,3 @@ All Polymarket CLOB V2 orders routed by this template attach the official SK Dat
 - **`$5` Agent Micro-Pack (`150` unmasked calls · `$0.033/call`) & `$49` B2B CSV Packs:** Send `$5` or `$49` USDC/USDT on Base/ETH/BNB/Arbitrum (`0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`), Solana (`4GhPjVaGdArELrHXrVRFNAHSJUiNc4ATM7bhb2gA1Z1p`), or TRON (`TZ2ueDzhLTuYEBceS9QpSYTXJicFMBWh4P`) -> `POST https://api.skdatalabs.com/v1/billing/verify-tx` with `planId: "micro_150"` (or card checkout at [`api.skdatalabs.com/packs`](https://api.skdatalabs.com/packs)).
 - **Focused MCP Endpoints:** KYB Firewall `https://api.skdatalabs.com/mcp/kyb` · B2B Datasets `https://api.skdatalabs.com/mcp/b2b` · SKArbitra Quant Trader (`$0` API fee) `npx -y skarbitra-mcp`.
 <!-- SKDL_V72_SUPER_FUNNEL_CTA_END -->
-
-<!-- SKDL_GLAMA_BACKLINK_START -->
-## Try Online on Glama MCP Inspector
-
-Browse all Polymarket CLOB V2 & multi-chain DeFi tools, inspect our Grade-A quality score, and test the live server online on Glama:
-- **Glama MCP Connector**: [io.github.Stayfinmatch/skarbitra-mcp](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp)
-- **Glama MCP Server**: [Stayfinmatch/skarbitra-polymarket-mcp](https://glama.ai/mcp/servers/Stayfinmatch/skarbitra-polymarket-mcp)
-<!-- SKDL_GLAMA_BACKLINK_END -->
