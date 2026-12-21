@@ -12,11 +12,15 @@
 
 Run live **fee-adjusted Multi-Outcome NegRisk dispersion** (`cost = sum(p_i + feeRate * p_i * (1 - p_i))`) and **5m/15m BTC/ETH/SOL Up/Down Dutch-book** scans out of the box (`$0.00` API fee, **zero npm/pip dependencies**, **100% zero private keys**):
 
-```bash
-# 1. Verify fee-adjusted NegRisk math & 1:1 pUSD CollateralOnramp.wrap (0x62355638) calldata offline:
-python3 polymarket_negrisk_and_updown_bot.py --self-check
+1. Verify fee-adjusted NegRisk math & 1:1 pUSD CollateralOnramp.wrap (0x62355638) calldata offline:
 
-# 2. Scan live Polymarket Multi-Outcome NegRisk + 5m/15m Up/Down windows (Python 3.9+ or Node.js 18+):
+```bash
+python3 polymarket_negrisk_and_updown_bot.py --self-check
+```
+
+2. Scan live Polymarket Multi-Outcome NegRisk + 5m/15m Up/Down windows (Python 3.9+ or Node.js 18+):
+
+```bash
 python3 polymarket_negrisk_and_updown_bot.py --once
 python3 polymarket_negrisk_and_updown_bot.py --once --json
 node polymarket_negrisk_and_updown_bot.mjs
