@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Stayfinmatch/skarbitra-mcp",
-  "title": "SKArbitra - Polymarket V2 Trader, 5m/15m Sniper, 24/7 Stop-Loss & Swap MCP",
-  "description": "6-tool non-custodial Polymarket V2 trader, 5m/15m sniper, 24/7 stop-loss, Pump.fun & EVM swap MCP ($0 API fee).",
-  "version": "1.1.3",
-  "websiteUrl": "https://skdatalabs.com/arbitrage",
+  "title": "SKArbitra - Zero-Custody Polymarket CLOB V2 & Multi-Chain Swap MCP",
+  "description": "Zero-custody Polymarket CLOB V2 (pUSD), NegRisk arb & router-allowlist swap MCP ($0 fee, 0 keys).",
+  "version": "1.2.1",
+  "websiteUrl": "https://trade.skdatalabs.com",
   "repository": {
     "url": "https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template",
     "source": "github"
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "skarbitra-mcp",
-      "version": "1.1.2",
+      "version": "1.2.1",
       "transport": {
         "type": "stdio"
       }
@@ -22,7 +22,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://polymarket-intel-x402.injured187.workers.dev/mcp"
+      "url": "https://trade.skdatalabs.com/mcp"
     }
   ]
 }
