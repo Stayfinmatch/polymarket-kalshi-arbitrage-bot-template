@@ -1,16 +1,39 @@
 {
-  "name": "skarbitra-polymarket-mcp",
-  "version": "1.1.1",
+  "name": "skarbitra-mcp",
+  "version": "1.2.1",
+  "description": "100% Zero-Custody Polymarket CLOB V2 (pUSD), NegRisk Arbitrage & Audited Multi-Chain Swap Calldata MCP on trade.skdatalabs.com ($0 API fee, zero private keys, zero dependencies).",
   "type": "module",
-  "description": "SKArbitra 6-tool non-custodial Polymarket CLOB V2 trader, 5m/15m momentum sniper, 24/7 stop-loss daemon & multi-chain anti-rug swap MCP server.",
-  "main": "bin/skarbitra-mcp.mjs",
+  "mcpName": "io.github.Stayfinmatch/skarbitra-mcp",
   "bin": {
     "skarbitra-mcp": "bin/skarbitra-mcp.mjs"
   },
+  "files": [
+    "bin",
+    "server.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/skarbitra.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "polymarket",
+    "clob-v2",
+    "pusd",
+    "zero-custody",
+    "defi",
+    "arbitrage"
+  ],
+  "author": "SK Data Labs <stefankach@gmail.com> (https://skdatalabs.com)",
   "license": "MIT",
-  "dependencies": {
-    "viem": "^2.21.0",
-    "@solana/web3.js": "^1.98.0",
-    "@polymarket/clob-client-v2": "^1.0.5"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template.git"
+  },
+  "homepage": "https://trade.skdatalabs.com",
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
