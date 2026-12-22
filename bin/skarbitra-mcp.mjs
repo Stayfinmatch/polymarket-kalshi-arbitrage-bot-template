@@ -1,21 +1,21 @@
 #!/usr/bin/env node
-// SKArbitra MCP v1.2.1 — 100% Zero-Custody Polymarket CLOB V2 (pUSD), NegRisk Arb & Audited Router Calldata MCP
+// SKArbitra MCP v1.2.2 — 100% Zero-Custody Polymarket CLOB V2 (pUSD), NegRisk Arb & Audited Router Calldata MCP
 // SECURITY GUARANTEE: Zero npm dependencies. Zero private keys read, accepted, or stored.
 // Strict single-origin boundary: communicates exclusively with https://trade.skdatalabs.com/mcp ($0.00 API fee).
 import https from "node:https";
 import readline from "node:readline";
 
-const PKG_VERSION = "1.2.1";
+const PKG_VERSION = "1.2.2";
 const REMOTE_URL = "https://trade.skdatalabs.com/mcp";
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(
     [
       `skarbitra-mcp v${PKG_VERSION} — 100% Zero-Custody Polymarket CLOB V2 (pUSD) & Multi-Chain Unsigned Calldata MCP`,
-      "  • Zero private keys ever read or accepted (sign unsigned payloads in your own @polymarket/clob-client-v2 or viem SDK).",
-      "  • 0 bps extra trader surcharge on Polymarket CLOB V2 orders; 8 bps audited Velora v6.2 / KyberSwap v2 EVM quotes.",
+      "  • Zero private keys ever read or accepted (pair with companion CLI skarbitra-trader or @polymarket/client for local signing).",
+      "  • 0 bps extra trader surcharge on Polymarket CLOB V2 orders; 8 bps audited Velora v6.2 / KyberSwap v1 EVM quotes.",
       "  • Remote Streamable-HTTP MCP: " + REMOTE_URL,
-      "  • Public Technical Docs & Router Allowlist Spec: https://trade.skdatalabs.com/docs",
+      "  • Public Technical Docs & OpenAPI 3.1 Spec: https://trade.skdatalabs.com/docs",
     ].join("\n")
   );
   process.exit(0);
