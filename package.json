@@ -1,6 +1,6 @@
 {
   "name": "skarbitra-mcp",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "100% Zero-Custody Polymarket CLOB V2 (pUSD), NegRisk Arbitrage & Audited Multi-Chain Swap Calldata MCP on trade.skdatalabs.com ($0 API fee, zero private keys, zero dependencies).",
   "type": "module",
   "mcpName": "io.github.Stayfinmatch/skarbitra-mcp",
@@ -10,6 +10,7 @@
   "files": [
     "bin",
     "server.json",
+    "glama.json",
     "LICENSE",
     "README.md"
   ],
@@ -22,9 +23,11 @@
     "polymarket",
     "clob-v2",
     "pusd",
+    "negrisk",
     "zero-custody",
     "defi",
-    "arbitrage"
+    "arbitrage",
+    "solana"
   ],
   "author": "SK Data Labs <stefankach@gmail.com> (https://skdatalabs.com)",
   "license": "MIT",
