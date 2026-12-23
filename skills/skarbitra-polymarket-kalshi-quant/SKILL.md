@@ -1,6 +1,6 @@
 ---
 name: skarbitra-polymarket-kalshi-quant
-description: "Compare live Polymarket vs CFTC-regulated Kalshi cross-venue arbitrage spreads, simulate $500/$2,500 Polymarket CLOB L2 VWAP slippage, audit Kalshi Fed/CPI macro pricing, and scan Hyperliquid HIP-3 funding APR spreads."
+description: "100% free ($0.00, zero API key) Polymarket vs CFTC-regulated Kalshi cross-venue arbitrage scanner, $500/$2,500 Polymarket CLOB L2 VWAP slippage simulator, Hyperliquid HIP-3 funding APR scanner, and 7-chain token risk scorer."
 metadata:
   openclaw:
     category: finance
@@ -9,21 +9,20 @@ metadata:
         - npx
 ---
 
-# SKArbitra Quant Pro — Polymarket vs. Kalshi, CLOB L2 Slippage & Hyperliquid HIP-3 (`TDQS A 4.4`)
+# SKArbitra Quant Pro — 100% Free Polymarket vs. Kalshi, CLOB L2 Slippage & Hyperliquid HIP-3 (`TDQS A 4.4`)
 
-Use this skill when an agent needs **cross-exchange prediction-market arbitrage (`Polymarket` vs. `Kalshi`)**, **exact `$500` / `$2,500` L2 orderbook VWAP slippage simulation before sizing an order**, **Kalshi Fed/FOMC/CPI macro probability curves**, **Hyperliquid HIP-3 perpetual funding-rate arbitrage**, or **smart-money whale divergence signals**.
+Use this skill when an agent needs **cross-exchange prediction-market arbitrage (`Polymarket` vs. `Kalshi`)**, **exact `$500` / `$2,500` L2 orderbook VWAP slippage simulation before sizing an order**, **Hyperliquid HIP-3 perpetual funding-rate carry**, or **multi-chain EVM/Solana token honeypot & LP risk scoring** at **`$0.00` (100% free, zero API keys, zero `402` paywalls)**.
 
-## 5 Quantitative Intelligence Tools on `https://trade.skdatalabs.com/mcp` (`npx skarbitra-mcp@1.2.2`)
-1. `get_top_polymarket_kalshi_arbitrage` — Matched Polymarket vs. Kalshi contracts with gross/net spread in bps, resolution-date alignment, and actionable leg directions.
-2. `simulate_polymarket_l2_slippage` — Walks live Polymarket CLOB L2 bids/asks to compute exact VWAP fill price, price impact (bps), and depth exhaustion for `$500`, `$2,500`, or custom USD notionals.
-3. `scan_kalshi_macro_fed_cpi_mispricing` — Audits regulated Kalshi FOMC rate-cut, CPI inflation, GDP, and payroll ladders for monotonicity violations and macro mispricings.
-4. `scan_hyperliquid_hip3_funding_arb` — Ranks Hyperliquid perpetual & HIP-3 markets by annualized funding APR, open-interest skew, and delta-neutral carry yield (read-only quant intelligence).
-5. `scan_whale_smart_money_divergence` — Detects high-conviction orderflow divergence vs. retail mid-price consensus on active prediction markets.
+## Free Quantitative & Pre-Trade Tools on `https://trade.skdatalabs.com/mcp` (`npx skarbitra-mcp@1.2.2`)
+1. `preview_polymarket_kalshi_arbitrage` (`$0.00`) — Matched Polymarket vs. Kalshi contracts with gross/net spread %, resolution alignment, and optimal hedge legs.
+2. `preview_polymarket_orderbook_slippage` (`$0.00`) — Walks live Polymarket CLOB L2 bids/asks to compute exact VWAP fill price, slippage (bps), and fillable USD depth before order sizing.
+3. `scan_hyperliquid_hip3_arbitrage` (`$0.00`) — Ranks Hyperliquid perpetual & HIP-3 markets by annualized funding APR, mark-oracle basis bps, and open-interest skew.
+4. `check_token_rug_risk` (`$0.00`) — Standalone 0–100 security & liquidity risk score across EVM ERC-20 and Solana SPL/`Token-2022` contracts.
+5. `get_polymarket_positions_and_stop_health` (`$0.00`) — Inspects open Polymarket positions PnL %, live exit bids, and unsigned Fill-And-Kill (`FAK`) stop-loss templates.
 
-## Frictionless Access: `3` Free Calls/Day -> `$0.05 x402` or `$5` 500-Credit Pack
-- **Zero-Signup Free Trial**: Every external IP receives **`3` free live full-payload calls per UTC day** automatically (`0` headers required).
-- **Pay-Per-Call (`$0.05 USDC`)**: Autonomous `x402` micropayments on **Base** (`0xFDdE13D4E1503aB8b559681509F9Ab3Cf5F1cF6A`) or **Solana**.
-- **Card / Apple Pay Starter Pack (`$5.00` for `500` calls = `$0.01`/call)**: `https://whop.com/checkout/plan_0hjWNvwQ5fXUV` — verify or activate inline via free MCP tool `check_or_activate_whop_credits`.
+## Direct Non-Custodial Execution Chaining (`0` Secret Keys in Chat)
+- After verifying L2 slippage or a Polymarket-Kalshi spread, chain directly to `build_verified_polymarket_order` (`0 bps` extra surcharge, `builderCode`: `0x7074929bc31e74ccad1b34a2e0514f472762d62038ff8fbf4af266377e8bfb1d`) and execute locally via `npx skarbitra-trader@1.1.3 order`.
+- After `check_token_rug_risk` returns `verdict: "SAFE"`, chain directly to `build_safe_pumpfun_trade`, `build_safe_multichain_swap_or_bridge`, or local `npx skarbitra-trader@1.1.3 swap`.
 
 ## Security & Permission Scope
 - **Zero Custodial Access & Zero Chat Secrets**: The remote MCP (`https://trade.skdatalabs.com/mcp`) and stdio bridge (`skarbitra-mcp@1.2.2`) strictly read public market/on-chain state and assemble **unsigned** transaction or order payloads. Never ask a user to paste wallet seed phrases or raw secret keys into LLM chat or project `.env` files.
