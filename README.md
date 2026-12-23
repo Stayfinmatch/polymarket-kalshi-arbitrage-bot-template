@@ -88,3 +88,11 @@ curl -fsSL -w "\n" "https://trade.skdatalabs.com/openapi.json"
 ## License
 
 MIT (`LICENSE`). Live technical specification: [https://trade.skdatalabs.com/docs](https://trade.skdatalabs.com/docs)
+
+<!-- SKDL_GLAMA_SERVER_BACKLINK_START -->
+## Inspect & Test Online on Glama
+
+[![SKArbitra MCP Server](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template/badges/score.svg)](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template)
+
+Explore the verified **[SKArbitra MCP Server on Glama](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template)** and **[Grade-A Remote Connector](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp)** (`100/100`) to browse tool schemas, audit quality scores, and test tools live in your browser via the Glama MCP Inspector before installing.
+<!-- SKDL_GLAMA_SERVER_BACKLINK_END -->
