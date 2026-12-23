@@ -6,6 +6,7 @@
 [![npm downloads](https://img.shields.io/npm/dt/skarbitra-mcp?color=10b981&label=downloads)](https://www.npmjs.com/package/skarbitra-mcp)
 [![Companion Execution CLI](https://img.shields.io/npm/v/skarbitra-trader?color=8b5cf6&label=skarbitra-trader)](https://www.npmjs.com/package/skarbitra-trader)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp)
+[![TDQS A 4.4](https://tdqs.dev/reports/q3hucz380o/badge.svg)](https://tdqs.dev/reports/q3hucz380o)
 [![Base ERC-8004 #1234420](https://img.shields.io/badge/Base_ERC--8004-%231234420-10b981)](https://8004scan.io/agents/base/1234420)
 
 **100% Zero Keys · Zero npm Dependencies · `$0.00` Public Builder Endpoints**
