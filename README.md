@@ -12,6 +12,48 @@
 
 `skarbitra-mcp` is the **100% Zero-Key Discovery & Quant Intelligence Plane** of **SKArbitra** (`https://trade.skdatalabs.com`, Base ERC-8004 Agent `#1234420`). It gives AI agents, traders, and external trading bots live market analytics and unsigned transaction payloads while guaranteeing zero custody of wallet secrets.
 
+<!-- SKDL_TDQS_CLAUDE_PLUGIN_START -->
+## 1-Command Install: Claude Code Plugin, Cursor, VS Code Copilot & OpenAI Codex
+
+**Claude Code CLI (Remote Streamable-HTTP or Zero-Dep `stdio`):**
+```bash
+claude mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
+claude mcp add skarbitra-stdio -- npx -y skarbitra-mcp
+```
+
+**Claude Code Plugin Marketplace (includes `/negrisk-arb`, `/poly-doctor`, `/pumpfun-guard`, `/safe-swap`):**
+```text
+/plugin marketplace add Stayfinmatch/polymarket-kalshi-arbitrage-bot-template
+/plugin install skarbitra@skarbitra-marketplace
+```
+
+**Cursor / Claude Desktop / VS Code Copilot (`mcp.json`) & OpenAI Codex (`~/.codex/config.toml`):**
+```json
+{
+  "mcpServers": {
+    "skarbitra": {
+      "command": "npx",
+      "args": ["-y", "skarbitra-mcp"]
+    }
+  }
+}
+```
+```toml
+[mcp_servers.skarbitra]
+url = "https://trade.skdatalabs.com/mcp"
+```
+
+### Security Architecture: Why the Two-Tier Zero-Key Box Beats Plaintext `.env` Trading MCPs
+
+| Layer | SKArbitra Two-Tier Box (`skarbitra-mcp` + `skarbitra-trader`) | Legacy Single-Process `.env` Trading MCPs |
+| :--- | :--- | :--- |
+| **Secret Key Isolation** | **0 keys in MCP process**; local OS Keychain / Linux `0600` store in isolated companion CLI | Plaintext secret key in `.env` inside the same MCP process exposed to prompt injection |
+| **Router & Token Safety** | **Hardcoded Velora v6.2 / KyberSwap v2 allowlist** + multi-RPC Token-2022 `PermanentDelegate` block | Unverified aggregator `to` calldata & blind bonding-curve signing |
+| **Polymarket CLOB V2 (`pUSD`)** | **Auto-discovers Safe, Proxy, EOA & Deposit Wallets** + 11-call Polygon allowance doctor (`0 bps` extra fee) | Legacy `USDC.e` / v1 headers that fail current CLOB V2 collateral checks |
+| **NegRisk Arbitrage Math** | **Net-of-taker-fee L2 best-ask sweep** excluding open-ended augmented baskets | Midpoint gross sums that turn negative after dynamic share fees |
+| **Supply-Chain Surface** | **0 external npm dependencies** in `skarbitra-mcp` (`MIT`, Glama Grade A `100/100`) | Heavy transitive dependency trees in the LLM-connected server |
+<!-- SKDL_TDQS_CLAUDE_PLUGIN_END -->
+
 ## Two-Plane Architecture (How Every Client Connects)
 
 | Client Audience | Discovery & Quant Brain (`0` Keys) | Local Non-Custodial Execution (OS Keychain) |

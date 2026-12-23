@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skarbitra-marketplace",
+  "description": "Zero-custody Polymarket CLOB V2 (pUSD), NegRisk arbitrage, Pump.fun Token-2022 anti-rug & allowlisted multi-chain DEX swap MCP plugin for Claude Code.",
+  "owner": {
+    "name": "SK Data Labs",
+    "email": "stefankach@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "skarbitra",
+      "source": "./",
+      "description": "13 TDQS Grade-A zero-custody trading intelligence & unsigned transaction builder tools (Polymarket CLOB V2, NegRisk arb, Pump.fun anti-rug, Jupiter/Velora/KyberSwap)."
+    }
+  ]
+}

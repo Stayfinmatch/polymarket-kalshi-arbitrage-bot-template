@@ -1,0 +1,25 @@
+{
+  "name": "skarbitra",
+  "displayName": "SKArbitra \u2014 Zero-Custody Polymarket & DeFi Trading MCP",
+  "version": "1.2.2",
+  "description": "100% zero-custody Polymarket CLOB V2 (pUSD), fee-adjusted NegRisk Dutch-book arbitrage, Pump.fun Token-2022 anti-rug preflight, and allowlisted Solana/EVM swap MCP ($0.00 builder tools, 0 secret keys).",
+  "author": {
+    "name": "Stefan Kachevskii (SK Data Labs)",
+    "email": "stefankach@gmail.com",
+    "url": "https://github.com/Stayfinmatch"
+  },
+  "homepage": "https://trade.skdatalabs.com",
+  "repository": "https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template",
+  "license": "MIT",
+  "keywords": [
+    "polymarket",
+    "mcp",
+    "prediction-markets",
+    "arbitrage",
+    "negrisk",
+    "pumpfun",
+    "solana",
+    "defi",
+    "zero-custody"
+  ]
+}
