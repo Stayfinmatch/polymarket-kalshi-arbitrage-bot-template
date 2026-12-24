@@ -1,191 +1,150 @@
-# SKArbitra MCP (`skarbitra-mcp` v1.2.2) — Zero-Custody Polymarket CLOB V2, NegRisk Arbitrage & Multi-Chain DEX Intelligence
+# SKArbitra — Non-Custodial Polymarket CLOB V2 (`pUSD`), Solana Jupiter V2 / Pump.fun & Multi-Chain Execution MCP (`v8.6.0` / `skarbitra-mcp@1.2.3`)
 
-[![SKArbitra — Zero-Custody Polymarket CLOB V2, NegRisk Arbitrage & DEX Quotes MCP](https://mcprush.com/badge/skarbitra-polymarket-v2-trader-5m-15m-sniper-mcp/card.svg)](https://mcprush.com/to/skarbitra-polymarket-v2-trader-5m-15m-sniper-mcp?ref=badge)
-
-[![npm version](https://img.shields.io/npm/v/skarbitra-mcp?color=0ea5e9&label=npm)](https://www.npmjs.com/package/skarbitra-mcp)
-[![npm downloads](https://img.shields.io/npm/dt/skarbitra-mcp?color=10b981&label=downloads)](https://www.npmjs.com/package/skarbitra-mcp)
-[![Companion Execution CLI](https://img.shields.io/npm/v/skarbitra-trader?color=8b5cf6&label=skarbitra-trader)](https://www.npmjs.com/package/skarbitra-trader)
-[![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp)
+[![Glama Grade A](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template/badges/score.svg)](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template)
 [![TDQS A 4.4](https://tdqs.dev/reports/q3hucz380o/badge.svg)](https://tdqs.dev/reports/q3hucz380o)
+[![npm skarbitra-mcp](https://img.shields.io/npm/v/skarbitra-mcp?color=0ea5e9&label=skarbitra-mcp)](https://www.npmjs.com/package/skarbitra-mcp)
 [![Base ERC-8004 #1234420](https://img.shields.io/badge/Base_ERC--8004-%231234420-10b981)](https://8004scan.io/agents/base/1234420)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**100% Zero Keys · Zero npm Dependencies · `$0.00` Public Builder Endpoints**
+**Zero Private Keys · Zero Runtime NPM Dependencies · `$0.00` Free MCP & REST · Direct Browser `/sign` & Local Official-SDK CLI**
 
-`skarbitra-mcp` is the **100% Zero-Key Discovery & Quant Intelligence Plane** of **SKArbitra** (`https://trade.skdatalabs.com`, Base ERC-8004 Agent `#1234420`). It gives AI agents, traders, and external trading bots live market analytics and unsigned transaction payloads while guaranteeing zero custody of wallet secrets.
+**SKArbitra** (`https://trade.skdatalabs.com`) is a two-plane non-custodial market intelligence and execution engine built for **Polymarket CLOB V2 (`pUSD`)**, **Solana (`Jupiter Swap V2` & `Pump.fun / PumpSwap`)**, and **7 EVM Chains (`Velora Augustus v6.2`, `KyberSwap MetaAggregationRouterV2`, `Relay Depository V2`)**. Every MCP tool and REST endpoint is **`$0.00` free** and **never** touches, accepts, or stores a private key:
 
-<!-- SKDL_TDQS_CLAUDE_PLUGIN_START -->
-<!-- SKDL_TDQS_PLUGIN_START -->
-## 1-Command Install: xAI Grok Build, Grok Bot, Cursor, Claude Code & Codex
+1. **Plane 1 — Zero-Key Intelligence & Unsigned Builder (`https://trade.skdatalabs.com/mcp` & `skarbitra-mcp@1.2.3`)**: 13 TDQS Grade-A (`A 4.4`, `0` errors / `0` warnings) MCP tools scan closed-set NegRisk Dutch books net of venue + builder taker fees, simulate L2 orderbook VWAP slippage, audit SPL `Token-2022` `PermanentDelegate` / `FreezeAuthority` rug hooks, verify Relay depository EIP-712 `orderId` + solver signatures server-side, and return a one-click `browserSignUrl` (`https://trade.skdatalabs.com/sign?...`).
+2. **Plane 2A — Non-Custodial Browser Approval Terminal (`https://trade.skdatalabs.com/sign`)**: Review live quotes, edit position size (`25% / 50% / MAX`), verify router/exchange contracts, and sign directly inside **Phantom / Solflare** (Solana) or **MetaMask / Rabby / Coinbase Wallet** (Polymarket CLOB V2 & EVM/Relay) — zero CLI install, zero server secrets.
+3. **Plane 2B — Local Official-SDK Automation CLI ([`skarbitra-trader@1.1.3`](https://www.npmjs.com/package/skarbitra-trader))**: Optional isolated local CLI & TypeScript SDK for 24/7 VPS bots (`auto-arb`, `poly-order`, `jup-swap`, `pump-trade`, `relay-bridge`) signing strictly from your OS Keychain or `chmod 0600` local store.
 
-**xAI Grok Build CLI & Plugin Marketplace (`grok`):**
-```bash
-grok mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
-grok plugin install skarbitra --trust
-```
+## Transparent Fee & On-Chain Security Schedule
 
-**Grok Bot & Grok Build Agents Window / Cursor (Remote Streamable-HTTP MCP):**
-- **MCP Server URL (`$0.00` free, `0` API keys, `TDQS A 4.4`):** `https://trade.skdatalabs.com/mcp`
-- **Non-Custodial 1-Click Browser Signer (`/sign`):** `https://trade.skdatalabs.com/sign`
-- **Grok Build / Cursor Deeplink:** `cursor://anysphere.cursor-deeplink/mcp/install?name=skarbitra&config=eyJ1cmwiOiJodHRwczovL3RyYWRlLnNrZGF0YWxhYnMuY29tL21jcCJ9`
+All 13 MCP tools and all REST endpoints charge **`$0.00` API fees**. SKArbitra earns exclusively through transparent, atomic on-chain venue attribution only when a user-signed trade settles:
 
-**Claude Code CLI & Plugin Marketplace (includes `/negrisk-arb`, `/poly-doctor`, `/pumpfun-guard`, `/safe-swap`):**
-```bash
-claude mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
-claude mcp add skarbitra-stdio -- npx -y skarbitra-mcp
-```
-```text
-/plugin marketplace add Stayfinmatch/polymarket-kalshi-arbitrage-bot-template
-/plugin install skarbitra@skarbitra-marketplace
-```
+| Venue / Rail | Verified On-Chain Contract / Protocol | SKArbitra Fee | Security & Execution Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Polymarket CLOB V2 (`pUSD`, Polygon `137`)** | `CTFExchangeV2` `0xE111180000d2663C0091e4f400237545B87B996B`, `NegRiskCtfExchangeV2` `0xe2222d279d744050d28e00520010520000310F59` | **`25 bps` (`0.25%`) taker / `5 bps` (`0.05%`) maker** | Signed directly in browser (`@polymarket/clob-client-v2@1.3.2`) to `clob.polymarket.com` with `builderCode` `0x7074...fb1d` (`0` server secrets). Sizing & `negrisk-arb` math include `25 bps` upfront. |
+| **Solana DEX & Launchpads (`Jupiter V2`, `Pump.fun`, `PumpSwap`)** | Jupiter `/swap/v2/build`, Pump.fun Bonding Curve & PumpSwap AMM | **`15 bps` (`0.15%`)** (85% below 100 bps sniper bots) | Multi-RPC `Token-2022` `PermanentDelegate` & `FreezeAuthority` block + pre-sign `simulateTransaction` + `0`-ALT `<= 1020B` static v0 packet for Phantom KMS compatibility. |
+| **7-Chain Same-Chain EVM DEX Swaps** | `Velora Augustus v6.2` `0x6a000f20005980200259b80c5102003040001068`, `KyberSwap v2` `0x6131b5fae19ea4f9d964eac0408e4408b66337b5` | **`8 bps` (`0.08%`)** | Hardcoded router bytecode allowlist + exact-amount ERC-20 `approve` receipt confirmation before swap broadcast. |
+| **Cross-Chain EVM Bridges (`Relay Protocol V2`)** | `RelayDepository` `0x4cd00e387622c35bddb9b4c962c136462338bc31` (Solver `0xf70da97812cb96acdf810712aa562db8dfa3dbef`) | **`12 bps` (`0.12%`)** | Server recomputes EIP-712 `orderId`, recovers solver `secp256k1` signature, and verifies `depositErc20`/`depositNative` recipient & deadline fail-closed. |
+| **Polygon Polymarket Collateral Onramp (`Relay -> pUSD`)** | `RelayDepository` `0x4cd0...bc31` + `CollateralOnramp` `0x93070a847efEf7F70739046A929D47a521F5B8ee` | **`0 bps` (`0.00%`) up to `$25,000`** (`12 bps` above `$25,000`) | Zero SKArbitra bridge fee up to `$25,000` into Polygon `USDC.e` + 1:1 `CollateralOnramp.wrap(asset,to,amount)` into `pUSD` (`0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB`). |
 
-**`mcp.json` (Grok Build / Cursor / Claude Desktop) & `~/.grok/config.toml` / `~/.codex/config.toml`:**
-```json
-{
-  "mcpServers": {
-    "skarbitra": {
-      "url": "https://trade.skdatalabs.com/mcp"
-    }
-  }
-}
-```
-```toml
-[mcp_servers.skarbitra]
-url = "https://trade.skdatalabs.com/mcp"
-```
+## Step-by-Step Quickstart for All 4 Client Types
 
-### Security Architecture: Why the Two-Tier Zero-Key `/sign` Engine Beats Plaintext `.env` Trading MCPs
+### 1. AI Chat & IDE Agents (Zero Code, Zero API Keys — 30 Seconds)
 
-| Layer | SKArbitra (`skarbitra-mcp` + `/sign` + `skarbitra-trader`) | Legacy Single-Process `.env` Trading MCPs |
-| :--- | :--- | :--- |
-| **Secret Key Isolation** | **0 keys in MCP or chat**; 1-click non-custodial `/sign` in Phantom/MetaMask/Rabby or local OS Keychain | Plaintext secret key in `.env` inside the LLM-connected process exposed to prompt injection |
-| **Phantom KMS & Anti-Rug** | **Live Solana RPC `Token-2022` `PermanentDelegate` block** + `<= 1,020B` zero-ALT Phantom Lighthouse headroom | Unverified aggregator calldata & silent ALT crashes (`-32001`) on embedded wallets |
-| **Polymarket CLOB V2 (`pUSD`)** | **11-call Polygon Multicall3 readiness doctor** + Verified Builder attribution (`0 bps` extra fee) | Legacy `USDC.e` / v1 headers that fail CLOB V2 collateral checks |
-| **NegRisk Arbitrage Math** | **Net-of-taker-fee L2 best-ask sweep** excluding open-ended augmented baskets | Midpoint gross sums that turn negative after dynamic share fees |
-| **Supply-Chain Surface** | **0 external npm dependencies** in `skarbitra-mcp` (`MIT`, Glama Grade A & `TDQS A 4.4`) | Heavy transitive dependency trees in the LLM-connected server |
-<!-- SKDL_TDQS_PLUGIN_END -->
+Connect directly to the hosted Streamable-HTTP MCP server (`https://trade.skdatalabs.com/mcp`) or via the zero-dependency npm stdio bridge (`skarbitra-mcp@1.2.3`, Node.js `>= 18`):
 
-## 1-Command Install: Claude Code Plugin, Cursor, VS Code Copilot & OpenAI Codex
+**Claude Code CLI:**
 
-**Claude Code CLI (Remote Streamable-HTTP or Zero-Dep `stdio`):**
 ```bash
 claude mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
-claude mcp add skarbitra-stdio -- npx -y skarbitra-mcp
+# Or via zero-dependency local stdio proxy (protocolVersion 2025-06-18):
+claude mcp add skarbitra-stdio -- npx -y skarbitra-mcp@1.2.3
 ```
 
-**Claude Code Plugin Marketplace (includes `/negrisk-arb`, `/poly-doctor`, `/pumpfun-guard`, `/safe-swap`):**
-```text
-/plugin marketplace add Stayfinmatch/polymarket-kalshi-arbitrage-bot-template
-/plugin install skarbitra@skarbitra-marketplace
-```
+**Cursor / Claude Desktop / Windsurf / Cline (`mcp.json` / `claude_desktop_config.json`):**
 
-**Cursor / Claude Desktop / VS Code Copilot (`mcp.json`) & OpenAI Codex (`~/.codex/config.toml`):**
 ```json
 {
   "mcpServers": {
     "skarbitra": {
       "command": "npx",
-      "args": ["-y", "skarbitra-mcp"]
+      "args": ["-y", "skarbitra-mcp@1.2.3"]
     }
   }
 }
 ```
+
+**OpenAI Codex CLI (`~/.codex/config.toml`):**
+
 ```toml
 [mcp_servers.skarbitra]
 url = "https://trade.skdatalabs.com/mcp"
 ```
 
-### Security Architecture: Why the Two-Tier Zero-Key Box Beats Plaintext `.env` Trading MCPs
+**End-to-End Chat -> Wallet Signing Workflow:**
+1. Ask your AI assistant: *"Scan live Polymarket NegRisk arbitrage and top 24h movers"* or *"Audit Solana token `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` and prepare a 0.1 SOL swap"*.
+2. Every discovery and builder tool returns a pre-filled **`browserSignUrl`** (`https://trade.skdatalabs.com/sign?...`).
+3. Click **`browserSignUrl`**, adjust your trade size (`25% / 50% / MAX`), and approve directly inside **Phantom / Solflare** or **MetaMask / Rabby**.
 
-| Layer | SKArbitra Two-Tier Box (`skarbitra-mcp` + `skarbitra-trader`) | Legacy Single-Process `.env` Trading MCPs |
+### 2. Browser Discretionary Traders (`/sign` Non-Custodial Terminal)
+
+Open `https://trade.skdatalabs.com/sign` directly in any desktop browser with Phantom, Solflare, MetaMask, or Rabby:
+
+- **Tab 1 — `Solana Swap` (`?chain=solana&in=SOL&out=USDC&amount=100000000`)**:
+  1. Inspects the target SPL / `Token-2022` mint across multiple RPCs (blocks `PermanentDelegate` and active honeypot `FreezeAuthority` before wallet prompt).
+  2. Click **Connect Phantom / Solflare & Simulate**: builds an atomic `0`-ALT `VersionedTransaction` (`<= 1020` bytes) with `15 bps` native Jupiter `platformFeeBps`, runs `simulateTransaction(sigVerify: false)` on-chain, starts a live 34-second blockhash TTL timer, and polls `/v1/solana/tx-status` until Mainnet confirmation.
+- **Tab 2 — `EVM / Relay Bridge` (`?chain=base&toChain=polygon&in=USDC&out=USDC.E&amount=50000000`)**:
+  1. Previews live expected output without generating calldata until your wallet connects.
+  2. Click **Connect MetaMask / Rabby & Review**: server cryptographically verifies `RelayDepository` `orderId` + pinned solver signature (`0 bps` up to `$25,000` on Polygon Polymarket deposits; `12 bps` standard bridges; `8 bps` same-chain Velora/KyberSwap), confirms exact ERC-20 `approve` receipt on-chain, and prompts the deposit/swap.
+- **Tab 3 — `Polymarket CLOB V2` (`?venue=polymarket&query=bitcoin&outcome=YES&side=BUY&price=0.50&size=25`)**:
+  1. Click **Connect MetaMask / Rabby & Check Polygon Readiness**: calls `GET /v1/polymarket/discover-wallet?eoa=0x...` to auto-discover your funded **`Direct Polygon EOA (0)`**, **`Polymarket Custom Proxy (1)`**, or **`Polymarket Gnosis Safe (2)`** and checks all 15 Polygon `pUSD` (`0xC011...2DFB`) and `ConditionalTokens` (`0x4D97...6045`) allowances.
+  2. For **`Direct Polygon EOA (signatureType = 0)`**, use **1-Click Wrap USDC.e -> pUSD** (`CollateralOnramp.wrap` `0x62355638`) and **Approve pUSD & CTF V2** right in the page. *(Note: 1-click browser `Wrap / Approve` sends direct EOA transactions and therefore applies to `signatureType = 0`; for `Gnosis Safe (2)` or `Poly Proxy (1)`, complete one-time collateral wrap/approvals in `polymarket.com` / Safe App or via `skarbitra-trader poly-onboard`, then sign orders in `/sign` with your owner EOA.)*
+  3. Size your `BUY` (from `pUSD` net of `25 bps` builder fee) or `SELL` (from live ERC-1155 `CTF.balanceOf` outcome shares), derive an ephemeral in-tab CLOB API key via EIP-712 `ClobAuth` (kept exclusively in browser tab memory), and post your signed EIP-712 order directly to `https://clob.polymarket.com`.
+
+### 3. Algorithmic Traders & 24/7 Automated Bots (`skarbitra-trader@1.1.3`)
+
+For headless VPS execution, 24/7 `OrderType.FOK` NegRisk basket arbitrage, or Jito MEV-tipped Solana execution, pair `skarbitra-mcp@1.2.3` with the isolated local CLI [`skarbitra-trader@1.1.3`](https://github.com/Stayfinmatch/skarbitra-trader-cli) (every command runs in **local dry-run mode by default** until `--broadcast` is appended):
+
+```bash
+# 1. Verify environment & read-only Polymarket auto-wallet discovery
+npx -y skarbitra-trader@1.1.3 doctor
+npx -y skarbitra-trader@1.1.3 poly-onboard
+
+# 2. Preview & place a Polymarket CLOB V2 order (25 bps taker / 5 bps maker builder attribution)
+npx -y skarbitra-trader@1.1.3 poly-order --query bitcoin --side BUY --price 0.45 --size 10
+
+# 3. Run 1 dry-run cycle of the closed-set NegRisk Dutch-book auto-arbitrage engine
+npx -y skarbitra-trader@1.1.3 auto-arb --max-cycles 1
+
+# 4. Simulate a Solana 0.1 SOL -> USDC swap via Jupiter V2 Metis (/swap/v2/build) with Jito tip
+npx -y skarbitra-trader@1.1.3 jup-swap --input-mint So11111111111111111111111111111111111111112 --output-mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v --amount 100000000 --slippage-bps 100 --jito-tip-lamports 10000
+
+# 5. Simulate a verified Base USDC -> Polygon USDC.e Polymarket collateral bridge (0 bps <= $25,000)
+npx -y skarbitra-trader@1.1.3 relay-bridge --from-chain 8453 --to-chain 137 --token-in 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 --amount 50000000 --poly-deposit
+```
+
+### 4. Quant Engineers, Agent Frameworks & Direct REST / OpenAPI `8.6.0`
+
+Integrate directly over stateless HTTPS JSON (`$0.00` free, no API key required, CORS `*`) or via our companion zero-dependency packages:
+
+```bash
+# Live fee-adjusted NegRisk arbitrage (includes market fee + 25 bps builder taker fee)
+curl -fsSL "https://trade.skdatalabs.com/v1/polymarket/negrisk-arb?limit=10"
+
+# Auto-discover Polygon EOA / Poly Proxy / Gnosis Safe funder & 15 CLOB V2 allowances
+curl -fsSL "https://trade.skdatalabs.com/v1/polymarket/discover-wallet?eoa=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+
+# Build unsigned Polymarket CLOB V2 order + browserSignUrl + fee-inclusive pUSD collateral sizing
+curl -fsSL "https://trade.skdatalabs.com/v1/polymarket/build-order?query=bitcoin&outcome=YES&side=BUY&price=0.50&size=25"
+
+# Pre-simulated 0-ALT Solana Jupiter V2 swap quote & browserSignUrl
+curl -fsSL "https://trade.skdatalabs.com/v1/solana/build-tx?in=SOL&out=USDC&amount=100000000&slippageBps=100"
+
+# Full OpenAPI 3.1 specification & LLM discovery manifest
+curl -fsSL "https://trade.skdatalabs.com/openapi.json"
+curl -fsSL "https://trade.skdatalabs.com/llms.txt"
+```
+
+- **Solana Agent Preflight Firewall**: [`solana-agent-preflight-guard@1.3.4`](https://www.npmjs.com/package/solana-agent-preflight-guard) — zero-dependency SPL / `Token-2022` TLV parser (`PermanentDelegate`, `DefaultFrozen`), vanity address-poisoning detector, and `skarbitraSignUrl` safe swap handoff.
+- **ElizaOS Agent Plugin**: [`plugin-skarbitra@1.1.2`](https://www.npmjs.com/package/plugin-skarbitra) — zero-dependency ElizaOS plugin verifying `unsignedTransaction.to` and `RelayDepository` `steps[]` against hardcoded router allowlists before returning `/sign` links.
+
+## Complete 13 TDQS Grade-A MCP Tools Catalog (`$0.00` API Fee)
+
+| Tool Name | Venue / Scope | Output & Execution Handoff |
 | :--- | :--- | :--- |
-| **Secret Key Isolation** | **0 keys in MCP process**; local OS Keychain / Linux `0600` store in isolated companion CLI | Plaintext secret key in `.env` inside the same MCP process exposed to prompt injection |
-| **Router & Token Safety** | **Hardcoded Velora v6.2 / KyberSwap v2 allowlist** + multi-RPC Token-2022 `PermanentDelegate` block | Unverified aggregator `to` calldata & blind bonding-curve signing |
-| **Polymarket CLOB V2 (`pUSD`)** | **Auto-discovers Safe, Proxy, EOA & Deposit Wallets** + 11-call Polygon allowance doctor (`0 bps` extra fee) | Legacy `USDC.e` / v1 headers that fail current CLOB V2 collateral checks |
-| **NegRisk Arbitrage Math** | **Net-of-taker-fee L2 best-ask sweep** excluding open-ended augmented baskets | Midpoint gross sums that turn negative after dynamic share fees |
-| **Supply-Chain Surface** | **0 external npm dependencies** in `skarbitra-mcp` (`MIT`, Glama Grade A `100/100`) | Heavy transitive dependency trees in the LLM-connected server |
-<!-- SKDL_TDQS_CLAUDE_PLUGIN_END -->
-
-## Two-Plane Architecture (How Every Client Connects)
-
-| Client Audience | Discovery & Quant Brain (`0` Keys) | Local Non-Custodial Execution (OS Keychain) |
-| :--- | :--- | :--- |
-| **1. AI Agents (Claude Code, Cursor, Windsurf, Glama)** | `skarbitra-mcp` (`npx -y skarbitra-mcp@latest` or `https://trade.skdatalabs.com/mcp`) | Optional companion CLI [`skarbitra-trader`](https://github.com/Stayfinmatch/skarbitra-trader-cli) (`npm i -g skarbitra-trader`, dry-run by default, auto-discovers Polymarket wallet out of the box) |
-| **2. Discretionary Traders & 24/7 VPS Bots** | `$0.00` NegRisk & CLOB V2 feeds (`/v1/polymarket/negrisk-arb`, `/v1/polymarket/v2-doctor`) | [`skarbitra-trader`](https://www.npmjs.com/package/skarbitra-trader) (`poly-onboard`, `poly-order`, `auto-arb`, `jup-swap`, `pump-trade`, `relay-bridge`) |
-| **3. External Python / Rust / Go HFT Bots** | OpenAPI 3.1 REST (`https://trade.skdatalabs.com/openapi.json`) + `$0.05` `x402` Base USDC quant feeds | Your own `@polymarket/client` / `polymarket-client` / `viem` engine (`0 bps` extra trader fee via `builderCode` `0x7074...fb1d`) |
-| **4. ElizaOS v2 Autonomous Agents** | [`plugin-skarbitra@1.1.1`](https://github.com/Stayfinmatch/plugin-skarbitra) (`0` dependencies, `privateKeyCustody: "NEVER"`) | Local wallet runtime signing unsigned CLOB V2 & allowlisted EVM router templates |
-
-> **Security Invariant:** `skarbitra-mcp` has `0` external npm dependencies, never reads, accepts, stores, or transmits wallet keys or seed phrases, and communicates exclusively with `https://trade.skdatalabs.com/mcp`.
-
-## Playbook 1 — Connect AI Agents (Claude Code, Cursor, Windsurf, Glama)
-
-Add via `stdio` (`npx`, zero environment variables required):
-
-```bash
-claude mcp add skarbitra -- npx -y skarbitra-mcp@latest
-```
-
-Or connect directly to the zero-install remote Streamable-HTTP MCP server:
-
-```json
-{
-  "mcpServers": {
-    "skarbitra": {
-      "type": "http",
-      "url": "https://trade.skdatalabs.com/mcp"
-    }
-  }
-}
-```
-
-### Free `$0.00` MCP Tools Included Out of the Box
-
-- `scan_polymarket_negrisk_fee_adjusted_arb` — Volume-sorted CTF v1 multi-outcome NegRisk scanner using Gamma `feeSchedule` curves and live CLOB L2 best-ask depth.
-- `build_verified_polymarket_order` — Resolves CTF v1 market tick sizes, `NegRiskCtfExchangeV2` / `CTFExchangeV2` contracts, and unsigned `pUSD` order templates with `0 bps` `@polymarket/client` snippets.
-- `diagnose_polymarket_clob_v2_readiness` — 13-call read-only Polygon RPC check for `pUSD`, `USDC.e`, native `USDC`, and the 3 CLOB V2 trading approvals (`CTFExchangeV2`, `NegRiskCtfExchangeV2`, `NegRiskAdapter`).
-- `verify_polymarket_live_builder_status` — Live verification of SKArbitra's `0/0 bps` builder fee configuration on `clob.polymarket.com`.
-- `get_polymarket_positions_and_stop_health` — Read-only public wallet position health and unsigned exit templates.
-- `scan_polymarket_5m_15m_updown_momentum` & `preview_polymarket_alpha_movers` — Intraday short-horizon Polymarket momentum and volume movers.
-- `build_safe_multichain_swap_or_bridge` — Calldata-decoded same-chain EVM swap builder verified strictly against `Velora Augustus v6.2` (`0x6A000F20005980200259B80c5102003040001068`) and `KyberSwap MetaAggregationRouterV2` (`0x6131B5fae19EA4f9D964eAc0408E4408b66337b5`).
-- `build_safe_pumpfun_trade` — Multi-RPC read-only Solana SPL / Token-2022 mint audit (`PermanentDelegate`, `FreezeAuthority`, `TransferHook`) and graduated quote preview.
-
-## Playbook 2 — Local Non-Custodial Execution for Traders & Agents (`skarbitra-trader`)
-
-When you want to execute trades locally on Polymarket CLOB V2 (`pUSD`), Solana Jupiter Swap V2 (`/swap/v2/build`), Pump.fun / PumpSwap, or Relay cross-chain bridges using your own OS Keychain (with **automatic Polymarket wallet discovery** — no manual `--wallet` needed), install the isolated open-source execution CLI [`skarbitra-trader`](https://github.com/Stayfinmatch/skarbitra-trader-cli):
-
-```bash
-npm install -g skarbitra-trader@latest
-skarbitra-trader doctor
-skarbitra-trader poly-onboard
-skarbitra-trader poly-order --query will-satoshi-move-any-bitcoin-in-2026 --outcome NO --side BUY --market --size 2 --price 0.995
-skarbitra-trader auto-arb --max-cycles 1
-```
-
-Every `skarbitra-trader` command runs in local dry-run mode until `--broadcast` is explicitly passed. Full CLI & TypeScript SDK guide: [https://github.com/Stayfinmatch/skarbitra-trader-cli](https://github.com/Stayfinmatch/skarbitra-trader-cli).
-
-## Playbook 3 — Direct REST & OpenAPI 3.1 for Python / Rust / Go Bots
-
-Query live `$0.00` public REST endpoints directly (`macOS zsh` & `Linux bash` ready):
-
-```bash
-curl -fsSL -w "\n" "https://trade.skdatalabs.com/v1/polymarket/negrisk-arb?limit=5"
-curl -fsSL -w "\n" "https://trade.skdatalabs.com/v1/polymarket/build-order?query=bitcoin&side=BUY&price=0.45&size=20"
-curl -fsSL -w "\n" "https://trade.skdatalabs.com/openapi.json"
-```
-
-## Run Zero-Dependency Unit Test Suite (`4/4` Node TAP Tests)
-
-```bash
-(rm -rf /tmp/skarbitra-verify && git clone -q https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template.git /tmp/skarbitra-verify && cd /tmp/skarbitra-verify && npm test && rm -rf /tmp/skarbitra-verify)
-```
+| `build_verified_polymarket_order` | Polymarket CLOB V2 (`pUSD`) | Unsigned EIP-712 order (`signatureType=0/2`), `25/5 bps` collateral math, `browserSignUrl` (`/sign?venue=polymarket`), `zeroFeePolygonDepositSignUrl`. |
+| `diagnose_polymarket_clob_v2_readiness` | Polygon (`chainId: 137`) | 15-call Polygon RPC audit of `POL`, `pUSD`, `USDC.e`, `Native USDC`, `MAX_UINT256` `pUSD` allowances & ERC-1155 `isApprovedForAll` + unsigned `wrap`/`approve` calldata. |
+| `verify_polymarket_live_builder_status` | Polymarket CLOB Registry | Live `clob.polymarket.com/fees/builder-fees/0x7074...fb1d` check (`5 bps` maker / `25 bps` taker, honest fallback). |
+| `get_polymarket_positions_and_stop_health` | Polymarket Portfolio | Open positions PnL %, live L2 exit bid check, stop-loss / take-profit verdicts, and FAK SELL `browserSignUrl`. |
+| `scan_polymarket_negrisk_fee_adjusted_arb` | Polymarket NegRisk (`CTF v1`) | Closed-set multi-outcome unit-sum Dutch-book scanner net of category market fees + `25 bps` builder taker fee. |
+| `scan_polymarket_5m_15m_updown_momentum` | Polymarket 5m/15m Crypto | BTC/ETH/SOL/XRP 1m Coinbase spot velocity vs 5m/15m binary Up/Down asks + `browserSignUrl`. |
+| `preview_polymarket_alpha_movers` | Polymarket Discovery | Top 24h volume & probability momentum contracts across politics, macro, crypto, and sports + `browserSignUrl`. |
+| `preview_polymarket_orderbook_slippage` | Polymarket CLOB L2 | Exact L2 orderbook sweep computing VWAP fill price, price impact bps, depth coverage + `browserSignUrl`. |
+| `preview_polymarket_kalshi_arbitrage` | Polymarket vs Kalshi | Cross-venue prediction-market spread matcher with optimal hedge leg & `browserSignUrl`. |
+| `build_safe_pumpfun_trade` | Solana Pump.fun / PumpSwap | Multi-RPC `Token-2022` `PermanentDelegate` & `FreezeAuthority` firewall + unsigned base64 tx + `browserSignUrl` (`15 bps`). |
+| `build_safe_multichain_swap_or_bridge` | Solana + 7 EVM Chains | Allowlisted Jupiter V2 (`15 bps`), Velora v6.2 / KyberSwap v2 (`8 bps`), and server-verified Relay Depository V2 (`12 bps`; `0 bps <= $25k` Polygon) + `browserSignUrl`. |
+| `check_token_rug_risk` | Solana & 7 EVM Chains | Standalone 0-100 contract/mint rug-risk score, `Token-2022` extension audit, LP/holder flags + `browserSignUrl` on safe tokens. |
+| `scan_hyperliquid_hip3_arbitrage` | Hyperliquid Perps & HIP-3 | Annualized funding-rate & mark/oracle basis scanner + Arbitrum USDC Relay margin bridge `browserSignUrl`. |
 
 ## License
 
-MIT (`LICENSE`). Live technical specification: [https://trade.skdatalabs.com/docs](https://trade.skdatalabs.com/docs)
-
-<!-- SKDL_GLAMA_SERVER_BACKLINK_START -->
-## Inspect & Test Online on Glama
-
-[![SKArbitra MCP Server](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template/badges/score.svg)](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template)
-
-Explore the verified **[SKArbitra MCP Server on Glama](https://glama.ai/mcp/servers/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template)** and **[Grade-A Remote Connector](https://glama.ai/mcp/connectors/io.github.Stayfinmatch/skarbitra-mcp)** (`100/100`) to browse tool schemas, audit quality scores, and test tools live in your browser via the Glama MCP Inspector before installing.
-<!-- SKDL_GLAMA_SERVER_BACKLINK_END -->
+MIT (`LICENSE`) — SK Data Labs (`https://skdatalabs.com` · `https://trade.skdatalabs.com/docs`).

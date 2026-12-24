@@ -1,21 +1,35 @@
 {
   "name": "skarbitra-mcp",
-  "version": "1.2.2",
-  "description": "100% Zero-Custody Polymarket CLOB V2 (pUSD), NegRisk Arbitrage & Audited Multi-Chain Swap Calldata MCP on trade.skdatalabs.com ($0 API fee, zero private keys, zero dependencies).",
+  "version": "1.2.3",
+  "description": "Zero-custody Polymarket CLOB V2 (pUSD), NegRisk arbitrage, Solana Token-2022 anti-rug & multi-chain DEX swap MCP server ($0.00 API fee, 1-click /sign browser wallet approval, 0 private keys)",
+  "license": "MIT",
+  "author": "SK Data Labs <stefan@skdatalabs.com> (https://skdatalabs.com)",
+  "homepage": "https://trade.skdatalabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template/issues"
+  },
   "type": "module",
-  "mcpName": "io.github.Stayfinmatch/skarbitra-mcp",
   "bin": {
     "skarbitra-mcp": "bin/skarbitra-mcp.mjs"
   },
   "files": [
     "bin",
+    "test",
     "server.json",
     "glama.json",
-    "LICENSE",
-    "README.md"
+    "Dockerfile",
+    "README.md",
+    "LICENSE"
   ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
-    "test": "node --test test/skarbitra.test.mjs"
+    "test": "node --test test/mcp.test.mjs"
   },
   "keywords": [
     "mcp",
@@ -24,19 +38,12 @@
     "clob-v2",
     "pusd",
     "negrisk",
-    "zero-custody",
-    "defi",
     "arbitrage",
-    "solana"
+    "solana",
+    "jupiter",
+    "pumpfun",
+    "relay",
+    "non-custodial"
   ],
-  "author": "SK Data Labs <stefankach@gmail.com> (https://skdatalabs.com)",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template.git"
-  },
-  "homepage": "https://trade.skdatalabs.com",
-  "engines": {
-    "node": ">=18.0.0"
-  }
+  "dependencies": {}
 }
