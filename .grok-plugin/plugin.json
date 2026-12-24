@@ -1,0 +1,25 @@
+{
+  "name": "skarbitra",
+  "version": "1.2.2",
+  "description": "Zero-custody Polymarket CLOB V2 (pUSD), Kalshi & NegRisk arbitrage, Pump.fun Token-2022 anti-rug firewall, Solana Jupiter V2 & 7-chain EVM swaps/bridges via non-custodial /sign.",
+  "author": {
+    "name": "Stefan Kachevskii (SK Data Labs)",
+    "email": "stefankach@gmail.com",
+    "url": "https://github.com/Stayfinmatch"
+  },
+  "homepage": "https://trade.skdatalabs.com",
+  "repository": "https://github.com/Stayfinmatch/polymarket-kalshi-arbitrage-bot-template",
+  "license": "MIT",
+  "keywords": [
+    "grok",
+    "mcp",
+    "polymarket",
+    "kalshi",
+    "arbitrage",
+    "negrisk",
+    "solana",
+    "jupiter",
+    "pumpfun",
+    "defi"
+  ]
+}

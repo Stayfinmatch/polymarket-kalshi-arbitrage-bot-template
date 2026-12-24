@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "skarbitra-mcp",
-  "description": "Zero-custody Polymarket CLOB V2 (pUSD), NegRisk arbitrage, Pump.fun Token-2022 anti-rug, and allowlisted Solana/EVM swap MCP server.",
+  "name": "skarbitra",
+  "description": "Zero-custody Polymarket CLOB V2 (pUSD), Kalshi & NegRisk arbitrage, Pump.fun Token-2022 anti-rug firewall, Solana Jupiter V2 & 7-chain EVM swaps via /sign.",
   "version": "1.2.2"
 }

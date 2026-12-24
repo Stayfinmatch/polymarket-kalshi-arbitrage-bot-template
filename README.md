@@ -14,6 +14,56 @@
 `skarbitra-mcp` is the **100% Zero-Key Discovery & Quant Intelligence Plane** of **SKArbitra** (`https://trade.skdatalabs.com`, Base ERC-8004 Agent `#1234420`). It gives AI agents, traders, and external trading bots live market analytics and unsigned transaction payloads while guaranteeing zero custody of wallet secrets.
 
 <!-- SKDL_TDQS_CLAUDE_PLUGIN_START -->
+<!-- SKDL_TDQS_PLUGIN_START -->
+## 1-Command Install: xAI Grok Build, Grok Bot, Cursor, Claude Code & Codex
+
+**xAI Grok Build CLI & Plugin Marketplace (`grok`):**
+```bash
+grok mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
+grok plugin install skarbitra --trust
+```
+
+**Grok Bot & Grok Build Agents Window / Cursor (Remote Streamable-HTTP MCP):**
+- **MCP Server URL (`$0.00` free, `0` API keys, `TDQS A 4.4`):** `https://trade.skdatalabs.com/mcp`
+- **Non-Custodial 1-Click Browser Signer (`/sign`):** `https://trade.skdatalabs.com/sign`
+- **Grok Build / Cursor Deeplink:** `cursor://anysphere.cursor-deeplink/mcp/install?name=skarbitra&config=eyJ1cmwiOiJodHRwczovL3RyYWRlLnNrZGF0YWxhYnMuY29tL21jcCJ9`
+
+**Claude Code CLI & Plugin Marketplace (includes `/negrisk-arb`, `/poly-doctor`, `/pumpfun-guard`, `/safe-swap`):**
+```bash
+claude mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
+claude mcp add skarbitra-stdio -- npx -y skarbitra-mcp
+```
+```text
+/plugin marketplace add Stayfinmatch/polymarket-kalshi-arbitrage-bot-template
+/plugin install skarbitra@skarbitra-marketplace
+```
+
+**`mcp.json` (Grok Build / Cursor / Claude Desktop) & `~/.grok/config.toml` / `~/.codex/config.toml`:**
+```json
+{
+  "mcpServers": {
+    "skarbitra": {
+      "url": "https://trade.skdatalabs.com/mcp"
+    }
+  }
+}
+```
+```toml
+[mcp_servers.skarbitra]
+url = "https://trade.skdatalabs.com/mcp"
+```
+
+### Security Architecture: Why the Two-Tier Zero-Key `/sign` Engine Beats Plaintext `.env` Trading MCPs
+
+| Layer | SKArbitra (`skarbitra-mcp` + `/sign` + `skarbitra-trader`) | Legacy Single-Process `.env` Trading MCPs |
+| :--- | :--- | :--- |
+| **Secret Key Isolation** | **0 keys in MCP or chat**; 1-click non-custodial `/sign` in Phantom/MetaMask/Rabby or local OS Keychain | Plaintext secret key in `.env` inside the LLM-connected process exposed to prompt injection |
+| **Phantom KMS & Anti-Rug** | **Live Solana RPC `Token-2022` `PermanentDelegate` block** + `<= 1,020B` zero-ALT Phantom Lighthouse headroom | Unverified aggregator calldata & silent ALT crashes (`-32001`) on embedded wallets |
+| **Polymarket CLOB V2 (`pUSD`)** | **11-call Polygon Multicall3 readiness doctor** + Verified Builder attribution (`0 bps` extra fee) | Legacy `USDC.e` / v1 headers that fail CLOB V2 collateral checks |
+| **NegRisk Arbitrage Math** | **Net-of-taker-fee L2 best-ask sweep** excluding open-ended augmented baskets | Midpoint gross sums that turn negative after dynamic share fees |
+| **Supply-Chain Surface** | **0 external npm dependencies** in `skarbitra-mcp` (`MIT`, Glama Grade A & `TDQS A 4.4`) | Heavy transitive dependency trees in the LLM-connected server |
+<!-- SKDL_TDQS_PLUGIN_END -->
+
 ## 1-Command Install: Claude Code Plugin, Cursor, VS Code Copilot & OpenAI Codex
 
 **Claude Code CLI (Remote Streamable-HTTP or Zero-Dep `stdio`):**
