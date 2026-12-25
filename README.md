@@ -36,7 +36,11 @@ Connect directly to the hosted Streamable-HTTP MCP server (`https://trade.skdata
 
 ```bash
 claude mcp add --transport http skarbitra https://trade.skdatalabs.com/mcp
-# Or via zero-dependency local stdio proxy (protocolVersion 2025-06-18):
+```
+
+**Or via zero-dependency local stdio proxy (protocolVersion 2025-06-18)::**
+
+```bash
 claude mcp add skarbitra-stdio -- npx -y skarbitra-mcp@1.2.3
 ```
 
@@ -84,21 +88,34 @@ Open `https://trade.skdatalabs.com/sign` directly in any desktop browser with Ph
 
 For headless VPS execution, 24/7 `OrderType.FOK` NegRisk basket arbitrage, or Jito MEV-tipped Solana execution, pair `skarbitra-mcp@1.2.3` with the isolated local CLI [`skarbitra-trader@1.1.3`](https://github.com/Stayfinmatch/skarbitra-trader-cli) (every command runs in **local dry-run mode by default** until `--broadcast` is appended):
 
+**1. Verify environment & read-only Polymarket auto-wallet discovery:**
+
 ```bash
-# 1. Verify environment & read-only Polymarket auto-wallet discovery
 npx -y skarbitra-trader@1.1.3 doctor
 npx -y skarbitra-trader@1.1.3 poly-onboard
+```
 
-# 2. Preview & place a Polymarket CLOB V2 order (25 bps taker / 5 bps maker builder attribution)
+**2. Preview & place a Polymarket CLOB V2 order (25 bps taker / 5 bps maker builder attribution):**
+
+```bash
 npx -y skarbitra-trader@1.1.3 poly-order --query bitcoin --side BUY --price 0.45 --size 10
+```
 
-# 3. Run 1 dry-run cycle of the closed-set NegRisk Dutch-book auto-arbitrage engine
+**3. Run 1 dry-run cycle of the closed-set NegRisk Dutch-book auto-arbitrage engine:**
+
+```bash
 npx -y skarbitra-trader@1.1.3 auto-arb --max-cycles 1
+```
 
-# 4. Simulate a Solana 0.1 SOL -> USDC swap via Jupiter V2 Metis (/swap/v2/build) with Jito tip
+**4. Simulate a Solana 0.1 SOL -> USDC swap via Jupiter V2 Metis (/swap/v2/build) with Jito tip:**
+
+```bash
 npx -y skarbitra-trader@1.1.3 jup-swap --input-mint So11111111111111111111111111111111111111112 --output-mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v --amount 100000000 --slippage-bps 100 --jito-tip-lamports 10000
+```
 
-# 5. Simulate a verified Base USDC -> Polygon USDC.e Polymarket collateral bridge (0 bps <= $25,000)
+**5. Simulate a verified Base USDC -> Polygon USDC.e Polymarket collateral bridge (0 bps <= $25,000):**
+
+```bash
 npx -y skarbitra-trader@1.1.3 relay-bridge --from-chain 8453 --to-chain 137 --token-in 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 --amount 50000000 --poly-deposit
 ```
 
@@ -106,20 +123,33 @@ npx -y skarbitra-trader@1.1.3 relay-bridge --from-chain 8453 --to-chain 137 --to
 
 Integrate directly over stateless HTTPS JSON (`$0.00` free, no API key required, CORS `*`) or via our companion zero-dependency packages:
 
+**Live fee-adjusted NegRisk arbitrage (includes market fee + 25 bps builder taker fee):**
+
 ```bash
-# Live fee-adjusted NegRisk arbitrage (includes market fee + 25 bps builder taker fee)
 curl -fsSL "https://trade.skdatalabs.com/v1/polymarket/negrisk-arb?limit=10"
+```
 
-# Auto-discover Polygon EOA / Poly Proxy / Gnosis Safe funder & 15 CLOB V2 allowances
+**Auto-discover Polygon EOA / Poly Proxy / Gnosis Safe funder & 15 CLOB V2 allowances:**
+
+```bash
 curl -fsSL "https://trade.skdatalabs.com/v1/polymarket/discover-wallet?eoa=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+```
 
-# Build unsigned Polymarket CLOB V2 order + browserSignUrl + fee-inclusive pUSD collateral sizing
+**Build unsigned Polymarket CLOB V2 order + browserSignUrl + fee-inclusive pUSD collateral sizing:**
+
+```bash
 curl -fsSL "https://trade.skdatalabs.com/v1/polymarket/build-order?query=bitcoin&outcome=YES&side=BUY&price=0.50&size=25"
+```
 
-# Pre-simulated 0-ALT Solana Jupiter V2 swap quote & browserSignUrl
+**Pre-simulated 0-ALT Solana Jupiter V2 swap quote & browserSignUrl:**
+
+```bash
 curl -fsSL "https://trade.skdatalabs.com/v1/solana/build-tx?in=SOL&out=USDC&amount=100000000&slippageBps=100"
+```
 
-# Full OpenAPI 3.1 specification & LLM discovery manifest
+**Full OpenAPI 3.1 specification & LLM discovery manifest:**
+
+```bash
 curl -fsSL "https://trade.skdatalabs.com/openapi.json"
 curl -fsSL "https://trade.skdatalabs.com/llms.txt"
 ```
